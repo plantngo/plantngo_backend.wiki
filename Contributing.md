@@ -27,7 +27,89 @@ We have the following branches in the project:
   - These branches will branch out from the `development` branch and should be merged back into the `development` branch when development is done
   - It is also recommended to merge frequently to ensure everything is working well with other developer's codes
 
-## 3. Starting the project
+## 3. Configuring Environment Variables
+
+This project uses a `.env` file to configure the environment variables used by the docker containers. A `sample.env` file is given as reference, you will need to rename the `sample.env` file as `.env` and change the values of the variables declared in the file.
+
+However, take note that not all variables need to be changed in order for the project to function properly. You can refer to the table below on which variables need to be changed in order to work.
+
+If you don't want to bother with reading all the documentation, I'd suggest you refer to the <a href="#quick-start">Quick Start</a> section above on how you can setup `.env` to make everything work.
+
+<table>
+    <tr>
+        <th>Variable</th>
+        <th>Used In</th>
+        <th>Needs Changes (Reason)</th>
+    </tr>
+    <tr>
+        <td>DATABASE_HOST</td>
+        <td>- src/main/resources/application.yml
+        </td>
+        <td>🟢 (Variable is used by the Java/Spring Boot container to identify the hostname of the PostgreSQL Server) </td>
+    </tr>
+      <tr>
+        <td>DATABASE_SCHEMA</td>
+        <td>- src/main/resources/application.yml
+        </td>
+        <td>🟢 (Variable is used by the Java/Spring Boot container to identify the schema used in the PostgreSQL Server) </td>
+    </tr>
+      <tr>
+        <td>DATABASE_PORT</td>
+        <td>- src/main/resources/application.yml
+        </td>
+        <td>🟢 (Variable is used by the Java/Spring Boot container to identify the port the PostgreSQL Server is listening on)</td>
+    </tr>
+      <tr>
+        <td>POSTGRES_DB</td>
+        <td>
+        - src/main/resources/application.yml
+        - docker-compose.yaml
+        </td>
+        <td>🟢 (Variable is used by PostgreSQL container to name a database it creates when the image is initially created. It is also used in the Spring Boot container to identify the database name to make a connection)</td>
+    </tr>
+      <tr>
+        <td>POSTGRES_USER</td>
+        <td>
+        - src/main/resources/application.yml
+        - docker-compose.yaml
+        </td>
+        <td>🟢 (Variable is used by PostgreSQL container to name a user it creates when the image is initially created. It is also used in the Spring Boot container to specify a username to make a database connection) </td>
+    </tr>
+      <tr>
+        <td>POSTGRES_PASSWORD</td>
+        <td>
+        - src/main/resources/application.yml
+        - docker-compose.yaml
+        </td>
+        <td>🟢 (Variable is used by PostgreSQL container to set the password of the POSTGRES_USER created. It is also used in the Spring Boot container to specify the password for the POSTGRESQL_USER to make a database connection) </td>
+    </tr>
+      <tr>
+        <td>MAIL_HOST</td>
+        <td>- src/main/resources/application.yml
+        </td>
+        <td>🟠 (This variable need to be changed as the Email Server Host that you want to use might not be outlook's Email Server)</td>
+    </tr>
+      <tr>
+        <td>MAIL_PORT</td>
+        <td>- src/main/resources/application.yml
+        </td>
+        <td>🟠 (This variable need to be changed as the port the Email Server is listening on might be different)</td>
+    </tr>
+      <tr>
+        <td>MAIL_USERNAME</td>
+        <td>- src/main/resources/application.yml
+        </td>
+        <td>🔴 (This variable will need to be changed as it is the accout login or rather, your email address that you are logging into the Email Server with)</td>
+    </tr>
+      <tr>
+        <td>MAIL_PASSWORD</td>
+        <td>- src/main/resources/application.yml
+        </td> 
+        <td>🔴 (This variable will need to be changed as it is the password for the MAIL_USERNAME specified previously, used to login into the Email Server) </td>
+    </tr>
+</table>
+
+## 4. Starting the project
 
 You would have already cloned the project from the first step, now you can `cd` into your project:
 
@@ -58,7 +140,7 @@ Sometimes the Live Reload will not work properly as certain settings are cached,
 
 ![](./resources/contributing/closing-project.png)
 
-## 4. Getting started with branches
+## 5. Getting started with branches
 
 To start off, you can run the following command to see what branches are available locally and remotely (on Github):
 
@@ -164,7 +246,7 @@ After you have tested that it works locally, you can then update the changes of 
 git push
 ```
 
-## 5. Connecting to local PostgreSQL database
+## 6. Connecting to local PostgreSQL database
 
 Note that the docker compose setup makes use of a PostgreSQL database. You can see the credentials for the local database in the `main.env` file.
 
